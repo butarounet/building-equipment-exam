@@ -1,0 +1,127 @@
+{
+  "_readme": "この雛形は data/themes/<新テーマ>.json として複製して使う。{{...}} を全て置き換えること。詳細は docs/DATA_SCHEMA.md と docs/AUTHORING_PROMPT.md を参照。_readme キー自体は生成器が無視するので削除してもしなくてもよい。",
+
+  "meta": {
+    "id": "{{theme-id (英数字・ファイル名と一致)}}",
+    "designTheme": "{{Ⅰ.設計課題の名称}}",
+    "examLabel": "建築設備士試験(模擬)「第二次試験」(設計製図)",
+    "timeLimitHours": 5.5,
+    "tracks": ["A", "B", "C"],
+    "trackNames": { "A": "空調・換気設備", "B": "給排水衛生設備", "C": "電気設備" }
+  },
+
+  "overview": [
+    { "no": 1, "label": "用    途", "value": "{{...}}" },
+    { "no": 2, "label": "場    所", "value": "{{...}}" },
+    { "no": 3, "label": "地域指定", "value": "{{...}}" },
+    { "no": 4, "label": "敷地面積", "value": "{{... m2}}" },
+    { "no": 5, "label": "構    造", "value": "{{...}}" },
+    { "no": 6, "label": "階    数", "value": "{{...}}" },
+    { "no": 7, "label": "建築面積", "value": "{{... m2}}" },
+    { "no": 8, "label": "延べ面積", "value": "{{... m2(階別内訳)}}" },
+    { "no": 9, "label": "収容規模", "value": "{{その用途固有の規模指標。ホテルなら客室数、病院なら病床数等}}" },
+    { "no": 10, "label": "都市施設", "value": "電力、電話、都市ガス及び上下水道の都市施設は、周囲の道路に完備されている。" }
+  ],
+
+  "equipmentConditions": [
+    { "title": "コージェネレーションシステム", "items": ["{{①…}}", "{{②…}}"] },
+    { "title": "空調・換気設備", "items": ["{{①…}}"], "table": { "headers": ["階数", "系統名", "主要機器", "主要機器の設置場所"], "rows": [] }, "note": "※ FCUは、ファンコイルユニットを示す。" },
+    { "title": "給排水衛生設備", "items": ["{{①…}}"] },
+    { "title": "電気設備", "items": ["{{①…}}"] }
+  ],
+
+  "drawingSpec": {
+    "grid": "{{X方向スパン×数、Y方向スパン×数}}",
+    "levels": "{{各階階高・レベル}}",
+    "note": "{{平面構成の概要}}"
+  },
+
+  "requiredQuestions": [
+    { "no": 1, "topic": "{{①大空間空調:短縮ラベル}}", "target": "{{対象室}}",
+      "statement": "{{完成した設問文。「〜の計画の要点について三つ、具体的に記述せよ。」}}",
+      "parts": [{ "label": null, "askCount": 3, "modelAnswers": ["{{要点1}}", "{{要点2}}", "{{要点3}}"] }],
+      "points": 4, "scoringPoint": "{{採点のポイント1行}}" },
+    { "no": 2, "topic": "{{②個室系統空調}}", "target": "{{...}}", "statement": "{{...}}",
+      "parts": [{ "label": null, "askCount": 3, "modelAnswers": ["{{...}}", "{{...}}", "{{...}}"] }],
+      "points": 4, "scoringPoint": "{{...}}" },
+    { "no": 3, "topic": "{{③特殊排気・換気}}", "target": "{{...}}", "statement": "{{...}}",
+      "parts": [{ "label": null, "askCount": 3, "modelAnswers": ["{{...}}", "{{...}}", "{{...}}"] }],
+      "points": 4, "scoringPoint": "{{...}}" },
+    { "no": 4, "topic": "{{④中央式給湯配管}}", "target": "{{...}}", "statement": "{{...}}",
+      "parts": [{ "label": null, "askCount": 3, "modelAnswers": ["{{...}}", "{{...}}", "{{...}}"] }],
+      "points": 4, "scoringPoint": "{{...}}" },
+    { "no": 5, "topic": "{{⑤特殊水系統の衛生管理}}", "target": "{{...}}", "statement": "{{...}}",
+      "parts": [{ "label": null, "askCount": 3, "modelAnswers": ["{{...}}", "{{...}}", "{{...}}"] }],
+      "points": 4, "scoringPoint": "{{...}}" },
+    { "no": 6, "topic": "{{⑥高層排水通気}}", "target": "{{...}}", "statement": "{{...}}",
+      "parts": [{ "label": null, "askCount": 3, "modelAnswers": ["{{...}}", "{{...}}", "{{...}}"] }],
+      "points": 4, "scoringPoint": "{{...}}" },
+    { "no": 7, "topic": "{{⑦特殊照明}}", "target": "{{...}}", "statement": "{{...}}",
+      "parts": [{ "label": null, "askCount": 3, "modelAnswers": ["{{...}}", "{{...}}", "{{...}}"] }],
+      "points": 4, "scoringPoint": "{{...}}" },
+    { "no": 8, "topic": "{{⑧幹線・分電盤+ゾーン電源制御}}",
+      "parts": [
+        { "label": "{{幹線・分電盤の配置計画の要点}}", "askCount": 2, "modelAnswers": ["{{...}}", "{{...}}"] },
+        { "label": "{{ゾーン別電源制御の計画の要点}}", "askCount": 1, "modelAnswers": ["{{...}}"] }
+      ], "points": 4, "scoringPoint": "{{...}}" },
+    { "no": 9, "topic": "{{⑨誘導灯}}", "statement": "{{用途特性を踏まえた導入文つきの設問文}}",
+      "parts": [
+        { "label": "機器の選定・仕様に係る要点", "askCount": 2, "modelAnswers": ["{{...}}", "{{...}}"] },
+        { "label": "{{用途固有の付加機能}}の計画の要点", "askCount": 1, "modelAnswers": ["{{...}}"] }
+      ], "points": 4, "scoringPoint": "{{...}}" },
+    { "no": 10, "topic": "{{⑩非常用電源}}", "target": "{{...}}", "statement": "{{...}}",
+      "parts": [{ "label": null, "askCount": 3, "modelAnswers": ["{{...}}", "{{...}}", "{{...}}"] }],
+      "points": 4, "scoringPoint": "{{...}}" },
+    { "no": 11, "topic": "地階機械室の配置", "statement": "地階の設備室スペースに設ける空調熱源設備室、給湯設備室及び受変電設備室の配置に係る計画の要点について、それぞれ具体的に二つずつ記述せよ。",
+      "parts": [
+        { "label": "空調熱源設備室", "askCount": 2, "modelAnswers": ["{{...}}", "{{...}}"] },
+        { "label": "給湯設備室", "askCount": 2, "modelAnswers": ["{{...}}", "{{...}}"] },
+        { "label": "受変電設備室", "askCount": 2, "modelAnswers": ["{{...}}", "{{...}}"] }
+      ], "points": 4, "scoringPoint": "{{...}}" }
+  ],
+
+  "selection": {
+    "A": {
+      "calc": { "title": "{{...}}", "prompt": "{{...}}", "conditions": ["{{...}}"], "rows": [{ "label": "{{...}}", "unit": "{{...}}" }], "modelAnswer": ["{{...}}"], "scoringPoints": ["{{...}}"], "points": 16 },
+      "diagram": { "title": "{{...}}", "prompt": "{{...}}", "conditions": ["{{...}}"], "zones": ["{{...}}"], "checklist": ["{{...}}"], "commonFailures": ["{{...}}"], "points": 20 }
+    },
+    "B": {
+      "calc": { "title": "{{...}}", "prompt": "{{...}}", "conditions": ["{{...}}"], "rows": [{ "label": "{{...}}", "unit": "{{...}}" }], "modelAnswer": ["{{...}}"], "scoringPoints": ["{{...}}"], "points": 16 },
+      "diagram": { "title": "{{...}}", "prompt": "{{...}}", "conditions": ["{{...}}"], "zones": ["{{...}}"], "checklist": ["{{...}}"], "commonFailures": ["{{...}}"], "points": 20 }
+    },
+    "C": {
+      "calc": { "title": "{{...}}", "prompt": "{{...}}", "conditions": ["{{...}}"], "rows": [{ "label": "{{...}}", "unit": "{{...}}" }], "modelAnswer": ["{{...}}"], "scoringPoints": ["{{...}}"], "points": 16 },
+      "diagram": { "title": "{{...}}", "prompt": "{{...}}", "conditions": ["{{...}}"], "checklist": ["{{...}}"], "points": 20 }
+    }
+  },
+
+  "common": [
+    { "no": 3, "title": "{{...}}", "scale": "1:100", "prompt": "{{...}}", "conditions": ["{{...}}"], "modelAnswer": ["{{...}}"], "scoringBreakdown": [{ "item": "{{...}}", "points": 4 }, { "item": "{{...}}", "points": 2 }, { "item": "{{...}}", "points": 2 }], "points": 8 },
+    { "no": 4, "title": "{{...}}", "scale": "1:50", "prompt": "{{...}}", "conditions": ["{{...}}"], "modelAnswer": ["{{...}}"], "scoringBreakdown": [{ "item": "{{...}}", "points": 2 }, { "item": "{{...}}", "points": 2 }, { "item": "{{...}}", "points": 2 }], "points": 6 },
+    { "no": 5, "title": "{{...}}", "scale": "1:100", "prompt": "{{...}}", "conditions": ["{{...}}"], "modelAnswer": ["{{...}}"], "scoringBreakdown": [{ "item": "{{...}}", "points": 2 }, { "item": "{{...}}", "points": 2 }, { "item": "{{...}}", "points": 2 }], "points": 6 }
+  ],
+
+  "scoring": {
+    "totalPoints": 100,
+    "sections": [
+      { "name": "必須:基本計画", "ref": "第1問〜第11問", "points": 44, "detail": "各問:要点1つにつき最大1.3点×3+文章表現0〜1点。計画条件の引き写し・一般論のみは0点。設問の内訳指定に従わない場合は該当分0点" },
+      { "name": "選択:第1問(計算)", "ref": "能力表/機器表", "points": 16, "detail": "最終数値のみ正解:各項目満点の1/2。算定根拠が正しく数値ミスのみ:各2/3。単位誤り等:各−1点" },
+      { "name": "選択:第2問(系統図)", "ref": "系統図/単線結線図", "points": 20, "detail": "必須要素1件欠落ごとに−2点。条件違反は−3点。流れ方向矢印なし一律−2点" },
+      { "name": "共通:第3問", "ref": "{{...}}", "points": 8, "detail": "{{...}}" },
+      { "name": "共通:第4問", "ref": "{{...}}", "points": 6, "detail": "{{...}}" },
+      { "name": "共通:第5問", "ref": "{{...}}", "points": 6, "detail": "{{...}}" }
+    ],
+    "passLine": {
+      "gradeA": 65,
+      "criticalFailures": ["{{その用途で起こりうる致命的な条件矛盾・法令違反の例}}"],
+      "gradeBands": [{ "grade": "B", "range": "55〜64点" }, { "grade": "C", "range": "40〜54点" }, { "grade": "D", "range": "39点以下" }],
+      "strategyNote": "{{合格者の得点戦略の目安}}"
+    }
+  },
+
+  "assets": {
+    "floorplans": "assets/{{theme-id}}/02_floorplans.html",
+    "modelDrawings": "assets/{{theme-id}}/04_model_drawings.html",
+    "floorplanNote": "{{図面1〜4の内容概要}}"
+  }
+}

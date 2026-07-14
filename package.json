@@ -1,0 +1,15 @@
+{
+  "name": "building-equipment-exam",
+  "version": "1.0.0",
+  "private": true,
+  "description": "建築設備士二次試験(設計製図)模擬問題 自動生成システム — テーマ(用途)を差し替えて毎年再生成できる問題生成フレームワーク",
+  "type": "commonjs",
+  "scripts": {
+    "generate": "node src/generate.js",
+    "validate": "node src/lib/validate.js",
+    "list": "node src/generate.js --list"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
